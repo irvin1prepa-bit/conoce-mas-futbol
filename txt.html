@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conoce Más Fútbol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --verde:    #00E676;
+      --verde-dark: #00C853;
+      --negro:    #0A0A0A;
+      --gris-oscuro: #141414;
+      --gris-medio: #1E1E1E;
+      --gris-claro: #2A2A2A;
+      --blanco:   #F5F5F0;
+      --crema:    #E8E4D4;
+      --acento:   #FF3D00;
+      --text-muted: #888;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-cond: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== SCROLL OFFSET (compensa nav sticky) ===== */
+    [id] { scroll-margin-top: 72px; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--negro); }
+    ::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 2px; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gris-claro);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo .badge {
+      background: var(--verde);
+      color: var(--negro);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      padding: 4px 10px;
+      letter-spacing: 2px;
+    }
+    .nav-logo span {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--blanco);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-family: var(--font-cond);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--verde);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover { color: var(--verde); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ===== HERO / HEADER ===== */
+    header {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 0 5% 5%;
+    }
+
+    /* Fondo oscuro con patrón de campo */
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,   transparent, transparent 60px, rgba(255,255,255,0.03) 60px, rgba(255,255,255,0.03) 61px),
+        repeating-linear-gradient(90deg,  transparent, transparent 60px, rgba(255,255,255,0.03) 60px, rgba(255,255,255,0.03) 61px),
+        radial-gradient(ellipse at 30% 50%, rgba(0,230,118,0.08) 0%, transparent 60%),
+        linear-gradient(160deg, #0f1a10 0%, #080d08 40%, #0A0A0A 100%);
+      z-index: 0;
+    }
+
+    /* Círculo central tipo campo */
+    header::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 70%;
+      transform: translate(-50%,-50%);
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,230,118,0.12);
+      z-index: 0;
+    }
+
+    .hero-number {
+      position: absolute;
+      top: 5%; right: 5%;
+      font-family: var(--font-display);
+      font-size: clamp(10rem, 22vw, 22rem);
+      color: rgba(0,230,118,0.04);
+      line-height: 1;
+      z-index: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      animation: heroIn 1s ease both;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--negro);
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title span { color: var(--verde); }
+
+    .hero-excerpt {
+      font-size: 1.05rem;
+      color: #aaa;
+      max-width: 520px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-dark), var(--verde));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--negro);
+      flex-shrink: 0;
+    }
+    .hero-meta-info { display: flex; flex-direction: column; gap: 2px; }
+    .hero-author { font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; }
+    .hero-date   { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+    .hero-read {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-cond);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-read::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--verde);
+    }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 0;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      padding: 4rem 3rem 4rem 0;
+      border-right: 1px solid var(--gris-claro);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 2.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px; height: 28px;
+      background: var(--verde);
+      flex-shrink: 0;
+    }
+
+    .articles-grid {
+      display: grid;
+      gap: 2.4rem;
+    }
+
+    article.card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.4rem;
+      padding-bottom: 2.4rem;
+      border-bottom: 1px solid var(--gris-claro);
+      transition: transform 0.2s;
+    }
+    article.card:last-child { border-bottom: none; }
+    article.card:hover { transform: translateX(6px); }
+
+    .card-img {
+      width: 200px; height: 140px;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .card-img-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    /* colores de fondo por artículo */
+    .bg-1 { background: linear-gradient(135deg,#0d2b12,#1a4a20); }
+    .bg-2 { background: linear-gradient(135deg,#1a1a2e,#16213e); }
+    .bg-3 { background: linear-gradient(135deg,#2d0a0a,#4a1010); }
+
+    .card-body { display: flex; flex-direction: column; justify-content: space-between; }
+
+    .card-tag {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--verde);
+      color: var(--verde);
+      font-family: var(--font-cond);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      margin-bottom: 0.6rem;
+      width: fit-content;
+    }
+    .card-tag.acento { border-color: var(--acento); color: var(--acento); }
+
+    .card-title {
+      font-family: var(--font-cond);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+    article.card:hover .card-title { color: var(--verde); }
+
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .card-footer-dot { color: var(--verde); }
+    .card-footer-author { color: var(--blanco); font-weight: 600; }
+
+    /* ===== ASIDE ===== */
+    aside {
+      padding: 4rem 0 4rem 3rem;
+    }
+
+    .widget {
+      margin-bottom: 3rem;
+    }
+    .widget-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      color: var(--verde);
+      border-bottom: 1px solid var(--gris-claro);
+      padding-bottom: 0.7rem;
+    }
+
+    /* Widget: Perfil del autor */
+    .author-card {
+      background: var(--gris-oscuro);
+      border: 1px solid var(--gris-claro);
+      padding: 1.8rem;
+      text-align: center;
+    }
+    .author-card-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-dark), var(--verde));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--negro);
+      margin: 0 auto 1rem;
+    }
+    .author-card-name {
+      font-family: var(--font-cond);
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+    .author-card-role {
+      font-size: 0.78rem;
+      color: var(--verde);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .author-card-bio {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .author-stats {
+      display: flex; justify-content: space-around;
+      border-top: 1px solid var(--gris-claro);
+      padding-top: 1rem;
+    }
+    .author-stats div { text-align: center; }
+    .author-stats .num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--verde);
+    }
+    .author-stats .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Widget: Nube de categorías */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag-cloud a {
+      font-family: var(--font-cond);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border: 1px solid var(--gris-claro);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .tag-cloud a:hover {
+      border-color: var(--verde);
+      color: var(--verde);
+      background: rgba(0,230,118,0.06);
+    }
+    .tag-cloud a.big   { font-size: 0.95rem; }
+    .tag-cloud a.small { font-size: 0.65rem; }
+
+    /* Widget: Más leídos */
+    .popular-list { list-style: none; }
+    .popular-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--gris-claro);
+      align-items: flex-start;
+    }
+    .popular-item:last-child { border-bottom: none; }
+    .pop-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--gris-claro);
+      flex-shrink: 0;
+      min-width: 32px;
+      transition: color 0.2s;
+    }
+    .popular-item:hover .pop-num { color: var(--verde); }
+    .pop-title {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+      transition: color 0.2s;
+    }
+    .popular-item:hover .pop-title { color: var(--verde); }
+    .pop-meta { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--gris-oscuro);
+      border-top: 1px solid var(--gris-claro);
+      padding: 3rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo span { color: var(--verde); }
+
+    .footer-credits {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+    .footer-credits a { color: var(--verde); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+        padding: 0 4%;
+      }
+      main {
+        padding: 3rem 0;
+        border-right: none;
+        border-bottom: 1px solid var(--gris-claro);
+      }
+      aside { padding: 3rem 0; }
+      article.card { grid-template-columns: 140px 1fr; }
+      .card-img { width: 140px; height: 100px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      article.card { grid-template-columns: 1fr; }
+      .card-img { width: 100%; height: 160px; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-credits { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 1. NAVEGACIÓN ===== -->
+  <nav>
+    <div class="nav-logo">
+      <div class="badge">⚽</div>
+      <span>Conoce Más Fútbol</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#jugadores">Jugadores</a></li>
+      <li><a href="#partidos">Partidos</a></li>
+      <li><a href="#entrevistas">Entrevistas</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ===== 2. HERO / ARTÍCULO DESTACADO ===== -->
+  <header id="inicio">
+    <div class="hero-number">10</div>
+    <div class="hero-content">
+      <span class="hero-tag">⚡ Análisis Táctico</span>
+      <h1 class="hero-title">
+        El Genio de<br><span>Mbappé</span>:<br>
+        Redefiniendo<br>el Futuro
+      </h1>
+      <p class="hero-excerpt">
+        A sus 25 años, el delantero francés ya es leyenda viva. Analizamos 
+        cómo su velocidad, visión y mentalidad están transformando el fútbol 
+        moderno en cada partido con el Real Madrid.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-avatar">CR</div>
+        <div class="hero-meta-info">
+          <span class="hero-author">Carlos Ramírez</span>
+          <span class="hero-date">26 MARZO 2026 &nbsp;·&nbsp; MADRID</span>
+        </div>
+        <div class="hero-read">8 min de lectura</div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ===== 3 y 4. MAIN + ASIDE ===== -->
+  <div class="wrapper">
+
+    <!-- MAIN: Artículos recientes -->
+    <main>
+      <h2 class="section-title">Artículos Recientes</h2>
+
+      <div class="articles-grid">
+
+        <!-- Artículo 1: JUGADORES -->
+        <article class="card" id="jugadores">
+          <div class="card-img">
+            <div class="card-img-bg bg-1">⚽</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-tag">Jugadores</span>
+              <h3 class="card-title">Vinícius: La Magia que Enloquece a Europa</h3>
+              <p class="card-excerpt">
+                El brasileño del Real Madrid vuelve a ser el hombre del momento. 
+                Sus regates, su velocidad y su instinto goleador lo posicionan 
+                como favorito al Balón de Oro 2026.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="card-footer-author">Luis Mendoza</span>
+              <span class="card-footer-dot">●</span>
+              <span>20 Mar 2026</span>
+              <span class="card-footer-dot">●</span>
+              <span>5 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artículo 2: PARTIDOS -->
+        <article class="card" id="partidos">
+          <div class="card-img">
+            <div class="card-img-bg bg-2">🏟️</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-tag acento">Partidos</span>
+              <h3 class="card-title">Clásico Eterno: Barça vs Madrid en Cuartos</h3>
+              <p class="card-excerpt">
+                La Champions League vuelve a regalarnos el duelo más esperado 
+                del año. Cifras, historia y predicciones del choque que 
+                paralizará al planeta el próximo 8 de abril.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="card-footer-author">Ana Torres</span>
+              <span class="card-footer-dot">●</span>
+              <span>18 Mar 2026</span>
+              <span class="card-footer-dot">●</span>
+              <span>6 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artículo 3: ENTREVISTAS -->
+        <article class="card" id="entrevistas">
+          <div class="card-img">
+            <div class="card-img-bg bg-3">🎙️</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="card-tag">Entrevistas</span>
+              <h3 class="card-title">"El Fútbol Me Salvó la Vida" — Lautaro Martínez</h3>
+              <p class="card-excerpt">
+                El capitán argentino habla sin filtros sobre sus orígenes, 
+                el peso de la camiseta albiceleste y lo que significa 
+                representar a su país en cada cancha del mundo.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="card-footer-author">Diego Sosa</span>
+              <span class="card-footer-dot">●</span>
+              <span>15 Mar 2026</span>
+              <span class="card-footer-dot">●</span>
+              <span>9 min</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+
+    <!-- ASIDE: Barra lateral -->
+    <aside>
+
+      <!-- Widget 1: Perfil del autor -->
+      <div class="widget">
+        <p class="widget-title">Editor Principal</p>
+        <div class="author-card">
+          <div class="author-card-avatar">CR</div>
+          <p class="author-card-name">Carlos Ramírez</p>
+          <p class="author-card-role">⚽ Periodista Deportivo</p>
+          <p class="author-card-bio">
+            Más de 12 años cubriendo el fútbol mundial. 
+            Apasionado del juego bonito, del análisis táctico 
+            y de las historias detrás del balón.
+          </p>
+          <div class="author-stats">
+            <div><p class="num">148</p><p class="lbl">Artículos</p></div>
+            <div><p class="num">32K</p><p class="lbl">Lectores</p></div>
+            <div><p class="num">6</p><p class="lbl">Años</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widget 2: Nube de categorías -->
+      <div class="widget">
+        <p class="widget-title">Categorías</p>
+        <div class="tag-cloud">
+          <a href="#" class="big">Champions</a>
+          <a href="#">Liga MX</a>
+          <a href="#">LaLiga</a>
+          <a href="#" class="big">Selecciones</a>
+          <a href="#" class="small">Táctica</a>
+          <a href="#">Premier</a>
+          <a href="#" class="big">Transfers</a>
+          <a href="#">Serie A</a>
+          <a href="#" class="small">Bundesliga</a>
+          <a href="#">Mundial</a>
+          <a href="#">Análisis</a>
+          <a href="#" class="big">Entrevistas</a>
+        </div>
+      </div>
+
+      <!-- Widget 3: Más leídos -->
+      <div class="widget">
+        <p class="widget-title">Más Leídos</p>
+        <ul class="popular-list">
+          <li class="popular-item">
+            <span class="pop-num">01</span>
+            <div>
+              <p class="pop-title">El año que Haaland rompió todos los récords</p>
+              <p class="pop-meta">12.4K lecturas · Mar 2026</p>
+            </div>
+          </li>
+          <li class="popular-item">
+            <span class="pop-num">02</span>
+            <div>
+              <p class="pop-title">¿Por qué Argentina sigue dominando América?</p>
+              <p class="pop-meta">9.8K lecturas · Feb 2026</p>
+            </div>
+          </li>
+          <li class="popular-item">
+            <span class="pop-num">03</span>
+            <div>
+              <p class="pop-title">Los porteros más caros de la historia del fútbol</p>
+              <p class="pop-meta">7.1K lecturas · Ene 2026</p>
+            </div>
+          </li>
+          <li class="popular-item">
+            <span class="pop-num">04</span>
+            <div>
+              <p class="pop-title">Guardiola: el genio que nunca se detiene</p>
+              <p class="pop-meta">6.5K lecturas · Ene 2026</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+  </div>
+
+
+  <!-- ===== 5. FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">
+      <span style="color:var(--verde)">⚽</span>
+      <span>Conoce Más <span>Fútbol</span></span>
+    </div>
+    <div class="footer-credits">
+      <p>© 2026 Conoce Más Fútbol &nbsp;·&nbsp; Todos los derechos reservados</p>
+      <p style="margin-top:4px;">Diseñado con ❤️ por el equipo editorial &nbsp;·&nbsp; <a href="#">Contacto</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
